@@ -1,3 +1,5 @@
+import type { AxiosResponse } from "axios";
+
 import { cookies } from "next/headers";
 
 import { api } from "./api";
@@ -17,7 +19,7 @@ export interface FetchNotesResponse {
   totalPages: number;
 }
 
-interface SessionResponse {
+export interface SessionResponse {
   success: boolean;
 }
 
@@ -88,10 +90,12 @@ export const getMe = async (): Promise<User> => {
   return response.data;
 };
 
-export const checkSession = async (): Promise<boolean> => {
+export const checkSession = async (): Promise<
+  AxiosResponse<SessionResponse>
+> => {
   const cookieHeader = await getCookieHeader();
 
-  const response = await api.get<SessionResponse>(
+  return api.get<SessionResponse>(
     "/auth/session",
     {
       headers: {
@@ -99,6 +103,4 @@ export const checkSession = async (): Promise<boolean> => {
       },
     }
   );
-
-  return response.data.success;
 };

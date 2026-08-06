@@ -40,10 +40,12 @@ export const metadata: Metadata = {
 
 interface RootLayoutProps {
   children: ReactNode;
+  modal: ReactNode;
 }
 
 export default function RootLayout({
   children,
+  modal,
 }: Readonly<RootLayoutProps>) {
   return (
     <html lang="en">
@@ -53,6 +55,8 @@ export default function RootLayout({
             <Header />
 
             {children}
+
+            {modal}
 
             <Footer />
           </AuthProvider>
